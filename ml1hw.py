@@ -28,7 +28,7 @@ def gradient_descent(X, y, learning_rate=0.01, epochs=1000):
         W -= learning_rate * gradient
 
         if epoch % 100 == 0:
-          loss = (1/m)*(y*np.log(sigmoid(y_pred))+(1-y)*(np.log(1-sigmoid(y_pred))))
+          loss = -(1/m)*np.sum(y*np.log(y_pred)+(1-y)*(np.log(1-y_pred)))
           print(f"Epoch {epoch}, Loss: {loss}, Gradient: {gradient}")
 
     return W
@@ -48,6 +48,7 @@ if __name__ == "__main__":
 
     print("Intercept (w0):", weights[0])
     print("Coefficient (w1):", weights[1])
+    print("Coefficient (w2):", weights[2])
 
     # Plot data points
     #plt.scatter(X, y, color='blue', label='Data Points')
@@ -64,6 +65,6 @@ if __name__ == "__main__":
 
     plt.xlabel('Petal length')
     plt.ylabel('Petal width')
-    plt.title('Linear Regression (2 classes from Iris)')
+    plt.title('Logistic Regression (2 classes from Iris)')
     plt.legend()
     plt.show()
